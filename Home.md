@@ -21,7 +21,7 @@ Let's use the following fictional `my_index` table as our datasource:
 ##### 2) Define a Metrics Bucket
 Let's define a new metric bucket with a ClickHouse query feeding a gauge every minute
 ```javascript
-{
+database_metrics: [{
    "_info": "Custom Metrics from Clickhouse",
    "name": "my_status", // must be unique
    "help": "My Status",
@@ -30,7 +30,7 @@ Let's define a new metric bucket with a ClickHouse query feeding a gauge every m
    "counter_name": "counter",
    "refresh": "60s", //  Refesh takes unit sign: (ns, ms, s, m, h)
    "type":"gauge" // gauge
-}
+}]
 ```
 
 ##### 3) Output Metrics
