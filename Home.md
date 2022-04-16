@@ -19,7 +19,13 @@ Let's use the following fictional `my_index` table as our datasource:
 | ...         | ...       | ...      |
 
 ##### 2) Define a Metrics Bucket
-Let's define a new metric bucket with a ClickHouse query feeding a gauge every minute
+Using the queries array, define a clickhouse query to execute and associate it with metrics bucket g
+
+- Place your tags _first_ in the query, metrics _last_
+- Choose a type: _gauge, histogram, counter_
+- Set the refresh rate to match the query range _(ie: 60s)_
+
+
 ```javascript
 database_metrics: [{
    "_info": "Custom Metrics from Clickhouse",
